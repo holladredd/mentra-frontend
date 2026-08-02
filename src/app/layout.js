@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "../components/Providers";
+import { Navbar } from "../components/layout/Navbar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,7 +22,10 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         <Providers>
-          {children}
+          <Navbar />
+          <div className="flex-1">
+            {children}
+          </div>
         </Providers>
       </body>
     </html>
