@@ -22,7 +22,11 @@ export function AuthProvider({ children }) {
   });
 
   useEffect(() => {
-    if (data) {
+    // Load dummy user for demo purposes
+    const savedRole = localStorage.getItem('demoRole');
+    if (savedRole) {
+      setUser({ id: 1, name: 'Demo User', email: 'demo@mentra.com', role: savedRole });
+    } else if (data) {
       setUser(data);
     }
   }, [data]);
@@ -50,8 +54,15 @@ export function AuthProvider({ children }) {
     return loginMutation.mutateAsync({ email, password });
   };
 
+  const demoLogin = (role) => {
+    const dummyUser = { id: 1, name: 'Demo User', email: 'demo@mentra.com', role };
+    setUser(dummyUser);
+    localStorage.setItem('demoRole', role);
+  };
+
   const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('demoRole');
     setUser(null);
   };
 
@@ -59,6 +70,7 @@ export function AuthProvider({ children }) {
     user,
     isLoading: isLoading || loginMutation.isPending,
     login,
+    demoLogin,
     logout,
   };
 
