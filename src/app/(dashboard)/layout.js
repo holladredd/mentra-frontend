@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { FiHome, FiBook, FiUsers, FiSettings, FiLogOut, FiMenu, FiX, FiMoon, FiSun, FiVideo, FiMessageSquare } from 'react-icons/fi';
+import { FiHome, FiBook, FiUsers, FiSettings, FiLogOut, FiMenu, FiX, FiMoon, FiSun, FiVideo, FiMessageSquare, FiSearch } from 'react-icons/fi';
 import { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks/useTheme';
 import { useAuth } from '../../hooks/useAuth';
@@ -38,6 +38,7 @@ export default function DashboardLayout({ children }) {
   if (user?.role === 'student') {
     navigation = [
       { name: 'Dashboard', href: '/student', icon: FiHome },
+      { name: 'Find a Coach', href: '/student/find-coach', icon: FiSearch },
       { name: 'My Classes', href: '/student/classes', icon: FiBook },
       { name: 'Messages', href: '/student/messages', icon: FiMessageSquare },
       { name: 'Settings', href: '/student/settings', icon: FiSettings },
