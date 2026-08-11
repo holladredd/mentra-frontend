@@ -151,6 +151,12 @@ export const adminUsers = [
 ];
 
 export const coachClassrooms = [
-  { name: 'Advanced React Patterns', students: 8, schedule: 'Mon, Wed · 2:00 PM', status: 'Active' },
-  { name: 'UI/UX Design Fundamentals', students: 4, schedule: 'Tue, Thu · 10:00 AM', status: 'Active' },
+  { id: 1, name: 'Advanced React Patterns', students: 8, schedule: 'Mon, Wed · 2:00 PM', status: 'Active' },
+  { id: 2, name: 'UI/UX Design Fundamentals', students: 4, schedule: 'Tue, Thu · 10:00 AM', status: 'Active' },
+];
+
+export const coachSessions = [
+  { id: 1, classroomId: 1, title: 'Advanced React Patterns', student: 'Alex M.', studentId: 1, time: 'Today, 2:00 PM', status: 'upcoming' },
+  { id: 2, classroomId: 2, title: 'UI/UX Design Fundamentals', student: 'Jamie L.', studentId: 2, time: 'Tomorrow, 10:00 AM', status: 'upcoming' },
+  { id: 3, classroomId: 1, title: 'Advanced React Patterns', student: 'Casey R.', studentId: 3, time: 'Yesterday, 3:00 PM', status: 'completed' },
 ];

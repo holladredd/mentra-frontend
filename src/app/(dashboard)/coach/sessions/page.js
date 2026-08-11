@@ -1,31 +1,31 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FiVideo, FiClock, FiPlay, FiUsers, FiCalendar } from 'react-icons/fi';
+import { FiVideo, FiClock, FiPlay, FiUsers, FiCalendar, FiGrid } from 'react-icons/fi';
+import Link from 'next/link';
 import Swal from 'sweetalert2';
-import { coachStudents, coachClassrooms } from '../../../../lib/data';
-
-// Build sessions list from classrooms & students
-const coachSessions = [
-  { title: 'Advanced React Patterns', student: 'Alex M.', studentId: 1, time: 'Today, 2:00 PM', status: 'upcoming' },
-  { title: 'UI/UX Design Fundamentals', student: 'Jamie L.', studentId: 2, time: 'Tomorrow, 10:00 AM', status: 'upcoming' },
-  { title: 'Advanced React Patterns', student: 'Casey R.', studentId: 3, time: 'Yesterday, 3:00 PM', status: 'completed' },
-];
+import { coachSessions, coachClassrooms } from '../../../../lib/data';
 
 export default function CoachSessionsPage() {
   const router = useRouter();
 
+  // Enrich sessions with classroom reference
+  const enrichedSessions = coachSessions.map(session => ({
+    ...session,
+    classroom: coachClassrooms.find(c => c.id === session.classroomId),
+  }));
+
   const handleStartSession = (session) => {
     Swal.fire({
       title: 'Starting Session...',
-      html: `Opening classroom with <strong>${session.student}</strong>...`,
+      html: `Opening classroom for <strong>${session.title}</strong> with <strong>${session.student}</strong>...`,
       timer: 2000,
       timerProgressBar: true,
       didOpen: () => Swal.showLoading(),
     }).then(result => {
       if (result.dismiss === Swal.DismissReason.timer) {
-        router.push(`/coach/classroom/${session.studentId}`);
+        // Navigate to classroom by classroomId so it shows the course context
+        router.push(`/coach/classroom/${session.classroomId}`);
       }
     });
   };
@@ -43,8 +43,8 @@ export default function CoachSessionsPage() {
       </div>
 
       <div className="space-y-4">
-        {coachSessions.map((session, i) => (
-          <div key={i} className="glass p-5 sm:p-6 rounded-2xl card-hover flex items-center justify-between flex-wrap gap-4">
+        {enrichedSessions.map((session) => (
+          <div key={session.id} className="glass p-5 sm:p-6 rounded-2xl card-hover flex items-center justify-between flex-wrap gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 flex-shrink-0">
                 <FiVideo size={22} />
@@ -58,6 +58,15 @@ export default function CoachSessionsPage() {
                   <span className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1">
                     <FiClock size={13} /> {session.time}
                   </span>
+                  {/* Classroom badge — links to the classroom this session belongs to */}
+                  {session.classroom && (
+                    <Link
+                      href="/coach/classrooms"
+                      className="flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 px-2 py-0.5 rounded-full hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition-colors"
+                    >
+                      <FiGrid size={11} /> {session.classroom.name}
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
