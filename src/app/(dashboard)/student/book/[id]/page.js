@@ -21,7 +21,7 @@ export default function BookSessionPage({ params }) {
   const router = useRouter();
 
   const [step, setStep] = useState(1);
-  const [bookingType, setBookingType] = useState('one-time'); // 'one-time' or 'recurring'
+  const [bookingType, setBookingType] = useState('recurring'); // 'one-time' or 'recurring'
   
   // One-time state
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
@@ -29,18 +29,23 @@ export default function BookSessionPage({ params }) {
   // Recurring state
   const [startDate, setStartDate] = useState(new Date().toISOString().split('T')[0]);
   const [endDate, setEndDate] = useState('');
-  const [selectedDays, setSelectedDays] = useState([1, 3, 5]); // Default Mon, Wed, Fri
+  const [selectedDays, setSelectedDays] = useState([]); 
   
   // Shared state
   const [selectedTime, setSelectedTime] = useState('');
   
   // Simulated coach data
   const coach = {
-    name: 'Sarah Jenkins',
-    title: 'Senior Frontend Developer',
-    hourlyRate: 15000,
-    image: 'S',
-    color: 'from-blue-500 to-indigo-600'
+    name: 'David Rodriguez',
+    title: 'Mobile App Developer',
+    rate: 100000,
+    billingType: 'flat_rate', 
+    packageDetails: {
+      durationMonths: 3,
+      daysPerWeek: 2
+    },
+    image: 'D',
+    color: 'from-orange-500 to-red-600'
   };
 
   const handleConfirm = (e) => {
@@ -52,18 +57,34 @@ export default function BookSessionPage({ params }) {
     if (selectedDays.includes(dayId)) {
       setSelectedDays(selectedDays.filter(d => d !== dayId));
     } else {
+      // If flat_rate, enforce max days
+      if (coach.billingType === 'flat_rate' && selectedDays.length >= coach.packageDetails.daysPerWeek) {
+        return; // Don't allow selecting more than the package limit
+      }
       setSelectedDays([...selectedDays, dayId]);
     }
   };
 
+  // Helper to auto-calculate end date for flat rate
+  const getCalculatedEndDate = () => {
+    if (coach.billingType === 'flat_rate' && startDate) {
+      const d = new Date(startDate);
+      d.setMonth(d.getMonth() + coach.packageDetails.durationMonths);
+      return d.toISOString().split('T')[0];
+    }
+    return endDate;
+  };
+  
+  const effectiveEndDate = coach.billingType === 'flat_rate' ? getCalculatedEndDate() : endDate;
+
   // Helper to calculate total sessions for recurring bookings
   const calculateTotalSessions = () => {
     if (bookingType === 'one-time') return 1;
-    if (!startDate || !endDate || selectedDays.length === 0) return 0;
+    if (!startDate || !effectiveEndDate || selectedDays.length === 0) return 0;
 
     let count = 0;
     let current = new Date(startDate);
-    const end = new Date(endDate);
+    const end = new Date(effectiveEndDate);
     
     // Safety check to prevent infinite loops if dates are invalid
     if (current > end) return 0;
@@ -78,7 +99,7 @@ export default function BookSessionPage({ params }) {
   };
 
   const totalSessions = calculateTotalSessions();
-  const totalPrice = totalSessions * coach.hourlyRate;
+  const totalPrice = coach.billingType === 'hourly' ? (totalSessions * coach.rate) : coach.rate;
   
   // Validation for Step 1
   const isStep1Valid = () => {
@@ -86,7 +107,11 @@ export default function BookSessionPage({ params }) {
     if (bookingType === 'one-time') {
       return !!selectedDate;
     } else {
-      return !!startDate && !!endDate && selectedDays.length > 0 && new Date(startDate) <= new Date(endDate);
+      const isValidDateRange = !!startDate && !!effectiveEndDate && new Date(startDate) <= new Date(effectiveEndDate);
+      const isDaysValid = coach.billingType === 'flat_rate' 
+        ? selectedDays.length === coach.packageDetails.daysPerWeek 
+        : selectedDays.length > 0;
+      return isValidDateRange && isDaysValid;
     }
   };
 
@@ -108,24 +133,38 @@ export default function BookSessionPage({ params }) {
             <div className="glass rounded-2xl p-6 md:p-8">
               
               {/* Booking Type Toggle */}
-              <div className="flex p-1 bg-gray-100 dark:bg-[#0B0F19] rounded-xl mb-8">
-                <button 
-                  onClick={() => setBookingType('one-time')}
-                  className={`flex-1 py-2.5 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-all ${
-                    bookingType === 'one-time' ? 'bg-white dark:bg-[#1A2332] text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
-                  }`}
-                >
-                  <FiCalendar /> One-Time
-                </button>
-                <button 
-                  onClick={() => setBookingType('recurring')}
-                  className={`flex-1 py-2.5 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-all ${
-                    bookingType === 'recurring' ? 'bg-white dark:bg-[#1A2332] text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
-                  }`}
-                >
-                  <FiRepeat /> Recurring Schedule
-                </button>
-              </div>
+              {coach.billingType === 'hourly' && (
+                <div className="flex p-1 bg-gray-100 dark:bg-[#0B0F19] rounded-xl mb-8">
+                  <button 
+                    onClick={() => setBookingType('one-time')}
+                    className={`flex-1 py-2.5 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-all ${
+                      bookingType === 'one-time' ? 'bg-white dark:bg-[#1A2332] text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                    }`}
+                  >
+                    <FiCalendar /> One-Time
+                  </button>
+                  <button 
+                    onClick={() => setBookingType('recurring')}
+                    className={`flex-1 py-2.5 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-all ${
+                      bookingType === 'recurring' ? 'bg-white dark:bg-[#1A2332] text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                    }`}
+                  >
+                    <FiRepeat /> Recurring Schedule
+                  </button>
+                </div>
+              )}
+              
+              {coach.billingType === 'flat_rate' && (
+                <div className="mb-6 p-4 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20">
+                  <h4 className="font-bold text-indigo-800 dark:text-indigo-300 mb-1 flex items-center gap-2">
+                    <FiCheckCircle />
+                    Program Details
+                  </h4>
+                  <p className="text-sm text-indigo-700 dark:text-indigo-400">
+                    This is a <strong>{coach.packageDetails.durationMonths}-month</strong> flat rate program. You will meet <strong>{coach.packageDetails.daysPerWeek} days</strong> a week.
+                  </p>
+                </div>
+              )}
 
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
                 <FiCalendar className="text-indigo-500" />
@@ -160,18 +199,28 @@ export default function BookSessionPage({ params }) {
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">End Date</label>
                         <input 
                           type="date" 
-                          value={endDate}
+                          value={effectiveEndDate}
                           onChange={(e) => setEndDate(e.target.value)}
                           min={startDate}
-                          className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#0B0F19] border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                          disabled={coach.billingType === 'flat_rate'}
+                          className={`w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white outline-none transition-all ${
+                            coach.billingType === 'flat_rate' ? 'bg-gray-100 dark:bg-[#1A2332] opacity-70 cursor-not-allowed' : 'bg-gray-50 dark:bg-[#0B0F19] focus:ring-2 focus:ring-indigo-500'
+                          }`}
                         />
                       </div>
                     </div>
                     
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Which days? <span className="text-gray-400 font-normal">(Leave days unselected for days off)</span>
-                      </label>
+                      <div className="flex justify-between items-end mb-2">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                          Which days?
+                        </label>
+                        {coach.billingType === 'flat_rate' && (
+                          <span className={`text-xs font-medium ${selectedDays.length === coach.packageDetails.daysPerWeek ? 'text-green-500' : 'text-amber-500'}`}>
+                            Selected: {selectedDays.length} / {coach.packageDetails.daysPerWeek} days
+                          </span>
+                        )}
+                      </div>
                       <div className="flex flex-wrap gap-2">
                         {DAYS_OF_WEEK.map(day => (
                           <button
@@ -258,7 +307,7 @@ export default function BookSessionPage({ params }) {
                     <div className="flex justify-between items-start gap-4">
                       <span className="text-gray-500 shrink-0">Period</span>
                       <span className="font-medium text-gray-900 dark:text-white text-right">
-                        {startDate ? startDate : '...'} to {endDate ? endDate : '...'}
+                        {startDate ? startDate : '...'} to {effectiveEndDate ? effectiveEndDate : '...'}
                       </span>
                     </div>
                     <div className="flex justify-between items-start gap-4">
@@ -287,7 +336,12 @@ export default function BookSessionPage({ params }) {
                 <span className="font-bold text-gray-900 dark:text-white">Total</span>
                 <div className="text-right">
                   <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">₦{totalPrice.toLocaleString()}</span>
-                  {bookingType === 'recurring' && <div className="text-xs text-gray-500">₦{coach.hourlyRate.toLocaleString()}/hr × {totalSessions} hrs</div>}
+                  {coach.billingType === 'hourly' && bookingType === 'recurring' && (
+                    <div className="text-xs text-gray-500">₦{coach.rate.toLocaleString()}/hr × {totalSessions} hrs</div>
+                  )}
+                  {coach.billingType === 'flat_rate' && (
+                    <div className="text-xs text-gray-500">Flat rate for entire program</div>
+                  )}
                 </div>
               </div>
             </div>
@@ -316,7 +370,7 @@ export default function BookSessionPage({ params }) {
               ) : (
                 <p className="text-gray-600 dark:text-gray-300 text-sm">
                   Every {selectedDays.map(d => DAYS_OF_WEEK.find(dw => dw.id === d).label).join(', ')} at {selectedTime} 
-                  <br/>From {startDate} to {endDate}
+                  <br/>From {startDate} to {effectiveEndDate}
                 </p>
               )}
             </div>
@@ -378,7 +432,7 @@ export default function BookSessionPage({ params }) {
             <p className="mb-2">Your {bookingType === 'one-time' ? 'session' : 'schedule'} with {coach.name} is confirmed.</p>
             {bookingType === 'recurring' && (
               <p className="text-sm font-medium bg-gray-100 dark:bg-[#1A2332] p-3 rounded-xl mt-4">
-                You booked {totalSessions} sessions from {startDate} to {endDate} at {selectedTime}.
+                You booked {totalSessions} sessions from {startDate} to {effectiveEndDate} at {selectedTime}.
               </p>
             )}
             <p className="mt-4 text-sm">You will receive an email with the video call link shortly.</p>
