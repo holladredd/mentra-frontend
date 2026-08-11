@@ -1,14 +1,16 @@
 'use client';
 
 import { useAuth } from '../../../hooks/useAuth';
+import Link from 'next/link';
 import { FiUsers, FiDollarSign, FiStar, FiTrendingUp } from 'react-icons/fi';
+import { coachStudents } from '../../../lib/data';
 
 export default function CoachDashboard() {
   const { user } = useAuth();
   
   const stats = [
     { label: 'Active Students', value: '12', icon: FiUsers, color: 'text-indigo-500', bg: 'bg-indigo-100 dark:bg-indigo-500/10' },
-    { label: 'Total Earnings', value: '$2,450', icon: FiDollarSign, color: 'text-green-500', bg: 'bg-green-100 dark:bg-green-500/10' },
+    { label: 'Total Earnings', value: '₦2,450,000', icon: FiDollarSign, color: 'text-green-500', bg: 'bg-green-100 dark:bg-green-500/10' },
     { label: 'Avg Rating', value: '4.9', icon: FiStar, color: 'text-yellow-500', bg: 'bg-yellow-100 dark:bg-yellow-500/10' },
     { label: 'Profile Views', value: '342', icon: FiTrendingUp, color: 'text-blue-500', bg: 'bg-blue-100 dark:bg-blue-500/10' },
   ];
@@ -43,10 +45,10 @@ export default function CoachDashboard() {
         ))}
       </div>
 
-      <div className="glass p-6 rounded-2xl mt-8 min-h-[400px]">
+      <div className="glass p-6 rounded-2xl mt-8">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Recent Student Activity</h2>
-          <button className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">View All</button>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Enrolled Students</h2>
+          <Link href="/coach/students" className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">View All</Link>
         </div>
         
         <div className="overflow-x-auto">
@@ -55,27 +57,34 @@ export default function CoachDashboard() {
               <tr>
                 <th scope="col" className="px-6 py-3 rounded-l-xl">Student Name</th>
                 <th scope="col" className="px-6 py-3">Course</th>
-                <th scope="col" className="px-6 py-3">Status</th>
-                <th scope="col" className="px-6 py-3 rounded-r-xl">Action</th>
+                <th scope="col" className="px-6 py-3">Progress</th>
+                <th scope="col" className="px-6 py-3 rounded-r-xl">Status</th>
               </tr>
             </thead>
             <tbody>
-              {[1, 2, 3].map((i) => (
+              {coachStudents.map((s, i) => (
                 <tr key={i} className="bg-white dark:bg-transparent border-b dark:border-[#2B3544] hover:bg-gray-50 dark:hover:bg-[#0B0F19] transition-colors">
-                  <td className="px-6 py-4 font-medium text-gray-900 dark:text-white flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold">
-                      S{i}
+                  <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-bold text-sm">
+                        {s.name.charAt(0)}
+                      </div>
+                      {s.name}
                     </div>
-                    <span>Student {i}</span>
                   </td>
-                  <td className="px-6 py-4">Advanced React Patterns</td>
+                  <td className="px-6 py-4">{s.course}</td>
                   <td className="px-6 py-4">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
-                      Active
+                    <div className="flex items-center gap-2">
+                      <div className="flex-1 bg-gray-200 dark:bg-[#2B3544] rounded-full h-1.5 w-24">
+                        <div className="bg-indigo-500 h-1.5 rounded-full" style={{ width: `${s.progress}%` }} />
+                      </div>
+                      <span className="text-xs">{s.progress}%</span>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${s.status === 'Active' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'}`}>
+                      {s.status}
                     </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <button className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Message</button>
                   </td>
                 </tr>
               ))}

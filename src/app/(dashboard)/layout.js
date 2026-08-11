@@ -47,7 +47,9 @@ export default function DashboardLayout({ children }) {
     navigation = [
       { name: 'Dashboard', href: '/coach', icon: FiHome },
       { name: 'My Students', href: '/coach/students', icon: FiUsers },
+      { name: 'Sessions', href: '/coach/sessions', icon: FiBook },
       { name: 'Classrooms', href: '/coach/classrooms', icon: FiVideo },
+      { name: 'Messages', href: '/coach/messages', icon: FiMessageSquare },
       { name: 'Settings', href: '/coach/settings', icon: FiSettings },
     ];
   } else if (user?.role === 'admin') {
