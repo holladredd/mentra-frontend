@@ -5,11 +5,23 @@ import Link from 'next/link';
 import { FiArrowLeft, FiStar, FiClock, FiMapPin, FiMessageSquare, FiCalendar, FiCheckCircle, FiAward, FiPlayCircle } from 'react-icons/fi';
 
 import { dummyCoaches } from '../../../../../lib/data';
+import Swal from 'sweetalert2';
 
 export default function CoachProfilePage({ params }) {
   const unwrappedParams = use(params);
   const coachId = parseInt(unwrappedParams.id, 10);
   const coach = dummyCoaches.find(c => c.id === coachId) || dummyCoaches[0];
+
+  const handleReviewSubmit = (e) => {
+    e.preventDefault();
+    Swal.fire({
+      icon: 'success',
+      title: 'Review Submitted!',
+      text: 'Thank you for your feedback. Your review will be visible once approved.',
+      confirmButtonColor: '#4F46E5',
+    });
+    e.target.reset();
+  };
 
   return (
     <div className="space-y-6 pb-20 max-w-5xl mx-auto">
@@ -124,6 +136,37 @@ export default function CoachProfilePage({ params }) {
                 </div>
               ))}
             </div>
+
+            {/* Leave a Review Form - Only show if student has trained with this coach */}
+            {coach.hasTrained && (
+              <div className="mt-8 pt-8 border-t border-gray-100 dark:border-[#2B3544]">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Leave a Review</h3>
+                <form onSubmit={handleReviewSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Rating</label>
+                    <select className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#0B0F19] border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500" required>
+                      <option value="5">5 - Excellent</option>
+                      <option value="4">4 - Good</option>
+                      <option value="3">3 - Average</option>
+                      <option value="2">2 - Fair</option>
+                      <option value="1">1 - Poor</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Review</label>
+                    <textarea 
+                      rows="3" 
+                      className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#0B0F19] border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                      placeholder="Share your experience..."
+                      required
+                    ></textarea>
+                  </div>
+                  <button type="submit" className="px-6 py-2.5 bg-gray-900 hover:bg-gray-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-medium rounded-xl transition-all shadow-sm">
+                    Submit Review
+                  </button>
+                </form>
+              </div>
+            )}
           </div>
 
         </div>
@@ -156,10 +199,10 @@ export default function CoachProfilePage({ params }) {
                 <FiCalendar size={18} />
                 Book a Session
               </Link>
-              <button className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-50 hover:bg-gray-100 dark:bg-[#1A2332] dark:hover:bg-[#2B3544] text-gray-900 dark:text-white font-medium rounded-xl border border-gray-200 dark:border-[#2B3544] transition-all active:scale-[0.98]">
+              <Link href="/student/messages" className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-50 hover:bg-gray-100 dark:bg-[#1A2332] dark:hover:bg-[#2B3544] text-gray-900 dark:text-white font-medium rounded-xl border border-gray-200 dark:border-[#2B3544] transition-all active:scale-[0.98]">
                 <FiMessageSquare size={18} />
                 Message Coach
-              </button>
+              </Link>
             </div>
           </div>
         </div>

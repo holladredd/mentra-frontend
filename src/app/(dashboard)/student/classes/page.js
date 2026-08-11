@@ -1,10 +1,32 @@
 'use client';
 
 import { FiBookOpen, FiClock, FiPlay } from 'react-icons/fi';
+import { useRouter } from 'next/navigation';
+import Swal from 'sweetalert2';
 
-import { studentClasses as classes } from '../../../../lib/data';
+import { studentClasses as classes, dummyCoaches } from '../../../../lib/data';
 
 export default function StudentClassesPage() {
+  const router = useRouter();
+
+  const handleJoinClass = (classItem) => {
+    // Find the matching coach by name match (uses first name)
+    const coach = dummyCoaches.find(c => classItem.coach.startsWith(c.name.split(' ')[0])) || dummyCoaches[0];
+
+    Swal.fire({
+      title: 'Joining Video Call...',
+      html: `Connecting to <strong>${classItem.title}</strong> with <strong>${classItem.coach}</strong>...`,
+      timer: 2000,
+      timerProgressBar: true,
+      didOpen: () => {
+        Swal.showLoading();
+      },
+    }).then((result) => {
+      if (result.dismiss === Swal.DismissReason.timer) {
+        router.push(`/student/classroom/${coach.id}`);
+      }
+    });
+  };
 
   return (
     <div className="space-y-6">
@@ -32,7 +54,10 @@ export default function StudentClassesPage() {
                 {c.status.charAt(0).toUpperCase() + c.status.slice(1)}
               </span>
               {c.status === 'upcoming' && (
-                <button className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition-colors">
+                <button
+                  onClick={() => handleJoinClass(c)}
+                  className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition-colors"
+                >
                   <FiPlay size={14} /> Join
                 </button>
               )}
