@@ -11,7 +11,7 @@ const coachData = {
   title: 'Senior Frontend Developer & Architect',
   rating: 4.9,
   reviews: 124,
-  hourlyRate: 45,
+  hourlyRate: 15000,
   location: 'San Francisco, CA (Remote)',
   tags: ['React', 'Next.js', 'Tailwind', 'TypeScript'],
   image: 'S',
@@ -161,7 +161,7 @@ export default function CoachProfilePage({ params }) {
           <div className="glass rounded-2xl p-6 sticky top-24">
             <div className="text-center pb-6 border-b border-gray-100 dark:border-[#2B3544]">
               <p className="text-gray-500 dark:text-gray-400 text-sm mb-1">Hourly Rate</p>
-              <h3 className="text-4xl font-bold text-gray-900 dark:text-white">${coach.hourlyRate}<span className="text-lg text-gray-500 font-medium">/hr</span></h3>
+              <h3 className="text-4xl font-bold text-gray-900 dark:text-white">₦{coach.hourlyRate.toLocaleString()}<span className="text-lg text-gray-500 font-medium">/hr</span></h3>
             </div>
             
             <div className="py-6 space-y-4 border-b border-gray-100 dark:border-[#2B3544]">

@@ -3,7 +3,17 @@
 import { useState, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FiArrowLeft, FiCalendar, FiClock, FiCheckCircle, FiCreditCard, FiLock } from 'react-icons/fi';
+import { FiArrowLeft, FiCalendar, FiClock, FiCheckCircle, FiCreditCard, FiLock, FiRepeat } from 'react-icons/fi';
+
+const DAYS_OF_WEEK = [
+  { id: 0, label: 'Sun' },
+  { id: 1, label: 'Mon' },
+  { id: 2, label: 'Tue' },
+  { id: 3, label: 'Wed' },
+  { id: 4, label: 'Thu' },
+  { id: 5, label: 'Fri' },
+  { id: 6, label: 'Sat' },
+];
 
 export default function BookSessionPage({ params }) {
   const unwrappedParams = use(params);
@@ -11,14 +21,24 @@ export default function BookSessionPage({ params }) {
   const router = useRouter();
 
   const [step, setStep] = useState(1);
-  const [selectedDate, setSelectedDate] = useState('2023-11-20');
+  const [bookingType, setBookingType] = useState('one-time'); // 'one-time' or 'recurring'
+  
+  // One-time state
+  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+  
+  // Recurring state
+  const [startDate, setStartDate] = useState(new Date().toISOString().split('T')[0]);
+  const [endDate, setEndDate] = useState('');
+  const [selectedDays, setSelectedDays] = useState([1, 3, 5]); // Default Mon, Wed, Fri
+  
+  // Shared state
   const [selectedTime, setSelectedTime] = useState('');
   
   // Simulated coach data
   const coach = {
     name: 'Sarah Jenkins',
     title: 'Senior Frontend Developer',
-    hourlyRate: 45,
+    hourlyRate: 15000,
     image: 'S',
     color: 'from-blue-500 to-indigo-600'
   };
@@ -26,7 +46,48 @@ export default function BookSessionPage({ params }) {
   const handleConfirm = (e) => {
     e.preventDefault();
     setStep(3); // Success step
-    // In a real app, this would hit a payment gateway and API to book the session
+  };
+
+  const toggleDay = (dayId) => {
+    if (selectedDays.includes(dayId)) {
+      setSelectedDays(selectedDays.filter(d => d !== dayId));
+    } else {
+      setSelectedDays([...selectedDays, dayId]);
+    }
+  };
+
+  // Helper to calculate total sessions for recurring bookings
+  const calculateTotalSessions = () => {
+    if (bookingType === 'one-time') return 1;
+    if (!startDate || !endDate || selectedDays.length === 0) return 0;
+
+    let count = 0;
+    let current = new Date(startDate);
+    const end = new Date(endDate);
+    
+    // Safety check to prevent infinite loops if dates are invalid
+    if (current > end) return 0;
+
+    while (current <= end) {
+      if (selectedDays.includes(current.getDay())) {
+        count++;
+      }
+      current.setDate(current.getDate() + 1);
+    }
+    return count;
+  };
+
+  const totalSessions = calculateTotalSessions();
+  const totalPrice = totalSessions * coach.hourlyRate;
+  
+  // Validation for Step 1
+  const isStep1Valid = () => {
+    if (!selectedTime) return false;
+    if (bookingType === 'one-time') {
+      return !!selectedDate;
+    } else {
+      return !!startDate && !!endDate && selectedDays.length > 0 && new Date(startDate) <= new Date(endDate);
+    }
   };
 
   return (
@@ -45,26 +106,97 @@ export default function BookSessionPage({ params }) {
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Book a Session</h1>
             
             <div className="glass rounded-2xl p-6 md:p-8">
+              
+              {/* Booking Type Toggle */}
+              <div className="flex p-1 bg-gray-100 dark:bg-[#0B0F19] rounded-xl mb-8">
+                <button 
+                  onClick={() => setBookingType('one-time')}
+                  className={`flex-1 py-2.5 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-all ${
+                    bookingType === 'one-time' ? 'bg-white dark:bg-[#1A2332] text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                  }`}
+                >
+                  <FiCalendar /> One-Time
+                </button>
+                <button 
+                  onClick={() => setBookingType('recurring')}
+                  className={`flex-1 py-2.5 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-all ${
+                    bookingType === 'recurring' ? 'bg-white dark:bg-[#1A2332] text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                  }`}
+                >
+                  <FiRepeat /> Recurring Schedule
+                </button>
+              </div>
+
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
                 <FiCalendar className="text-indigo-500" />
-                Select Date & Time
+                {bookingType === 'one-time' ? 'Select Date & Time' : 'Set Up Your Schedule'}
               </h2>
               
               <div className="space-y-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Date</label>
-                  <input 
-                    type="date" 
-                    value={selectedDate}
-                    onChange={(e) => setSelectedDate(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#0B0F19] border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
-                  />
-                </div>
+                
+                {bookingType === 'one-time' ? (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Date</label>
+                    <input 
+                      type="date" 
+                      value={selectedDate}
+                      onChange={(e) => setSelectedDate(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#0B0F19] border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                    />
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Start Date</label>
+                        <input 
+                          type="date" 
+                          value={startDate}
+                          onChange={(e) => setStartDate(e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#0B0F19] border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">End Date</label>
+                        <input 
+                          type="date" 
+                          value={endDate}
+                          onChange={(e) => setEndDate(e.target.value)}
+                          min={startDate}
+                          className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#0B0F19] border border-gray-200 dark:border-[#2B3544] text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Which days? <span className="text-gray-400 font-normal">(Leave days unselected for days off)</span>
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {DAYS_OF_WEEK.map(day => (
+                          <button
+                            key={day.id}
+                            onClick={() => toggleDay(day.id)}
+                            className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-medium transition-all border ${
+                              selectedDays.includes(day.id)
+                                ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
+                                : 'bg-gray-50 dark:bg-[#0B0F19] border-gray-200 dark:border-[#2B3544] text-gray-600 dark:text-gray-400 hover:border-indigo-300'
+                            }`}
+                          >
+                            {day.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Time</label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {['09:00 AM', '10:30 AM', '01:00 PM', '02:30 PM', '04:00 PM'].map(time => (
+                <div className="pt-4 border-t border-gray-100 dark:border-[#2B3544]">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    {bookingType === 'one-time' ? 'Select Time' : 'Time for all selected days'}
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    {['09:00 AM', '10:30 AM', '12:00 PM', '01:00 PM', '02:30 PM', '04:00 PM', '06:00 PM'].map(time => (
                       <button
                         key={time}
                         onClick={() => setSelectedTime(time)}
@@ -83,7 +215,7 @@ export default function BookSessionPage({ params }) {
 
               <div className="mt-8 pt-6 border-t border-gray-100 dark:border-[#2B3544] flex justify-end">
                 <button
-                  disabled={!selectedTime}
+                  disabled={!isStep1Valid()}
                   onClick={() => setStep(2)}
                   className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-xl transition-all shadow-md active:scale-95"
                 >
@@ -109,23 +241,54 @@ export default function BookSessionPage({ params }) {
               </div>
 
               <div className="space-y-3 mb-6 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Duration</span>
-                  <span className="font-medium text-gray-900 dark:text-white">1 Hour</span>
+                <div className="flex justify-between items-start gap-4">
+                  <span className="text-gray-500 shrink-0">Type</span>
+                  <span className="font-medium text-gray-900 dark:text-white text-right">
+                    {bookingType === 'one-time' ? 'One-Time Session' : 'Recurring Schedule'}
+                  </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Date</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{selectedDate || 'Select a date'}</span>
+                
+                {bookingType === 'one-time' ? (
+                  <div className="flex justify-between items-start gap-4">
+                    <span className="text-gray-500 shrink-0">Date</span>
+                    <span className="font-medium text-gray-900 dark:text-white text-right">{selectedDate || 'Select a date'}</span>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex justify-between items-start gap-4">
+                      <span className="text-gray-500 shrink-0">Period</span>
+                      <span className="font-medium text-gray-900 dark:text-white text-right">
+                        {startDate ? startDate : '...'} to {endDate ? endDate : '...'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-start gap-4">
+                      <span className="text-gray-500 shrink-0">Days</span>
+                      <span className="font-medium text-gray-900 dark:text-white text-right">
+                        {selectedDays.length > 0 
+                          ? selectedDays.map(d => DAYS_OF_WEEK.find(dw => dw.id === d).label).join(', ') 
+                          : 'None selected'}
+                      </span>
+                    </div>
+                  </>
+                )}
+
+                <div className="flex justify-between items-start gap-4">
+                  <span className="text-gray-500 shrink-0">Time</span>
+                  <span className="font-medium text-gray-900 dark:text-white text-right">{selectedTime || 'Select a time'}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Time</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{selectedTime || 'Select a time'}</span>
+                
+                <div className="flex justify-between items-start gap-4">
+                  <span className="text-gray-500 shrink-0">Total Sessions</span>
+                  <span className="font-medium text-gray-900 dark:text-white text-right">{totalSessions} (1 hr each)</span>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-gray-100 dark:border-[#2B3544] flex justify-between items-center">
                 <span className="font-bold text-gray-900 dark:text-white">Total</span>
-                <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">${coach.hourlyRate}</span>
+                <div className="text-right">
+                  <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">₦{totalPrice.toLocaleString()}</span>
+                  {bookingType === 'recurring' && <div className="text-xs text-gray-500">₦{coach.hourlyRate.toLocaleString()}/hr × {totalSessions} hrs</div>}
+                </div>
               </div>
             </div>
           </div>
@@ -142,12 +305,20 @@ export default function BookSessionPage({ params }) {
                 <FiClock className="text-indigo-500" />
                 Session Details
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 text-sm">
-                1 Hour Mentorship with <span className="font-semibold">{coach.name}</span>
+              <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
+                <span className="font-semibold">{totalSessions} Hour(s)</span> of Mentorship with <span className="font-semibold">{coach.name}</span>
               </p>
-              <p className="text-gray-600 dark:text-gray-300 text-sm">
-                {selectedDate} at {selectedTime}
-              </p>
+              
+              {bookingType === 'one-time' ? (
+                <p className="text-gray-600 dark:text-gray-300 text-sm">
+                  {selectedDate} at {selectedTime}
+                </p>
+              ) : (
+                <p className="text-gray-600 dark:text-gray-300 text-sm">
+                  Every {selectedDays.map(d => DAYS_OF_WEEK.find(dw => dw.id === d).label).join(', ')} at {selectedTime} 
+                  <br/>From {startDate} to {endDate}
+                </p>
+              )}
             </div>
 
             <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-4">
@@ -189,7 +360,7 @@ export default function BookSessionPage({ params }) {
                 className="px-8 py-3 w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
               >
                 <FiLock size={16} />
-                Pay ${coach.hourlyRate}
+                Pay ₦{totalPrice.toLocaleString()}
               </button>
             </div>
           </form>
@@ -202,9 +373,17 @@ export default function BookSessionPage({ params }) {
             <FiCheckCircle size={40} />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Booking Confirmed!</h1>
-          <p className="text-gray-600 dark:text-gray-300 mb-8">
-            Your session with {coach.name} is booked for {selectedDate} at {selectedTime}. You will receive an email with the video call link shortly.
-          </p>
+          
+          <div className="text-gray-600 dark:text-gray-300 mb-8">
+            <p className="mb-2">Your {bookingType === 'one-time' ? 'session' : 'schedule'} with {coach.name} is confirmed.</p>
+            {bookingType === 'recurring' && (
+              <p className="text-sm font-medium bg-gray-100 dark:bg-[#1A2332] p-3 rounded-xl mt-4">
+                You booked {totalSessions} sessions from {startDate} to {endDate} at {selectedTime}.
+              </p>
+            )}
+            <p className="mt-4 text-sm">You will receive an email with the video call link shortly.</p>
+          </div>
+
           <div className="flex flex-col gap-3">
             <Link href="/student/classes" className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl transition-all shadow-md">
               View My Schedule

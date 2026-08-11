@@ -11,7 +11,7 @@ const dummyCoaches = [
     title: 'Senior Frontend Developer',
     rating: 4.9,
     reviews: 124,
-    hourlyRate: 45,
+    hourlyRate: 15000,
     tags: ['React', 'Next.js', 'Tailwind'],
     image: 'S',
     color: 'from-blue-500 to-indigo-600',
@@ -24,7 +24,7 @@ const dummyCoaches = [
     title: 'Full Stack Engineer',
     rating: 4.8,
     reviews: 89,
-    hourlyRate: 55,
+    hourlyRate: 20000,
     tags: ['Node.js', 'Express', 'MongoDB', 'Python'],
     image: 'M',
     color: 'from-green-500 to-emerald-600',
@@ -37,7 +37,7 @@ const dummyCoaches = [
     title: 'UI/UX Designer & Developer',
     rating: 5.0,
     reviews: 215,
-    hourlyRate: 60,
+    hourlyRate: 25000,
     tags: ['Figma', 'CSS', 'Framer Motion'],
     image: 'L',
     color: 'from-purple-500 to-pink-600',
@@ -50,7 +50,7 @@ const dummyCoaches = [
     title: 'Mobile App Developer',
     rating: 4.7,
     reviews: 62,
-    hourlyRate: 40,
+    hourlyRate: 12000,
     tags: ['React Native', 'Swift', 'Kotlin'],
     image: 'D',
     color: 'from-orange-500 to-red-600',
@@ -166,7 +166,7 @@ export default function FindCoachPage() {
               <div className="pt-4 border-t border-gray-100 dark:border-[#2B3544] flex items-center justify-between mt-auto">
                 <div>
                   <p className="text-xs text-gray-500 dark:text-gray-400">Hourly Rate</p>
-                  <p className="font-bold text-gray-900 dark:text-white">${coach.hourlyRate}<span className="text-xs text-gray-500 font-normal">/hr</span></p>
+                  <p className="font-bold text-gray-900 dark:text-white">₦{coach.hourlyRate.toLocaleString()}<span className="text-xs text-gray-500 font-normal">/hr</span></p>
                 </div>
                 <Link href={`/student/coach/${coach.id}`} className="px-5 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition-colors shadow-sm">
                   View Profile
