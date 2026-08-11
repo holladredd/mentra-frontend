@@ -32,11 +32,11 @@ export function Navbar() {
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center gap-2">
               <Image
-                src="/icon.png"
+                src="/icon-transparent.png"
                 alt="Mentra"
-                width={40}
-                height={40}
-                className="h-10 w-10"
+                width={42}
+                height={30}
+                className="h-7 w-auto"
                 priority
               />
               <span className={`text-xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>mentra</span>

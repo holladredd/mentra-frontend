@@ -69,7 +69,7 @@ export default function DashboardLayout({ children }) {
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between glass border-b-0 sticky top-0 z-50 p-4">
         <Link href="/" className="flex items-center gap-2">
-              <Image src="/icon.png" alt="Mentra" width={40} height={40} className="h-10 w-10" />
+              <Image src="/icon-transparent.png" alt="Mentra" width={40} height={40} className="h-10 w-10" />
               <span className="font-bold text-lg text-gray-900 dark:text-white">mentra</span>
             </Link>
         <div className="flex items-center space-x-3">
@@ -90,7 +90,7 @@ export default function DashboardLayout({ children }) {
       `}>
         <div className="p-6 hidden md:flex items-center justify-between border-b border-gray-100 dark:border-[#2B3544]">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/icon.png" alt="Mentra" width={40} height={40} className="h-10 w-10" />
+            <Image src="/icon-transparent.png" alt="Mentra" width={40} height={40} className="h-10 w-10" />
             <span className="font-bold text-lg text-gray-900 dark:text-white">mentra</span>
           </Link>
           <button onClick={toggleTheme} className="p-2 rounded-lg bg-gray-100 dark:bg-[#0B0F19] text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-all">
