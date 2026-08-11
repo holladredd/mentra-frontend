@@ -4,7 +4,7 @@ import { useState, use } from 'react';
 import Link from 'next/link';
 import { FiArrowLeft, FiStar, FiClock, FiMapPin, FiMessageSquare, FiCalendar, FiCheckCircle, FiAward, FiPlayCircle } from 'react-icons/fi';
 
-import { dummyCoaches } from '../../../../lib/data';
+import { dummyCoaches } from '../../../../../lib/data';
 
 export default function CoachProfilePage({ params }) {
   const unwrappedParams = use(params);

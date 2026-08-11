@@ -2,12 +2,9 @@
 
 import { FiBookOpen, FiClock, FiPlay } from 'react-icons/fi';
 
+import { studentClasses as classes } from '../../../../lib/data';
+
 export default function StudentClassesPage() {
-  const classes = [
-    { title: 'Advanced React Patterns', coach: 'Sarah K.', time: 'Today, 2:00 PM', status: 'upcoming' },
-    { title: 'UI/UX Design Fundamentals', coach: 'Mark J.', time: 'Tomorrow, 10:00 AM', status: 'upcoming' },
-    { title: 'Node.js Deep Dive', coach: 'Lisa T.', time: 'Yesterday, 3:00 PM', status: 'completed' },
-  ];
 
   return (
     <div className="space-y-6">

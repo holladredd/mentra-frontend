@@ -3,11 +3,7 @@
 import { useState } from 'react';
 import { FiSend, FiArrowLeft, FiSearch } from 'react-icons/fi';
 
-const contacts = [
-  { id: 1, name: 'Sarah K.', role: 'Coach', lastMsg: 'See you tomorrow!', time: '2m ago', unread: 2 },
-  { id: 2, name: 'Mark J.', role: 'Coach', lastMsg: 'Great progress this week.', time: '1h ago', unread: 0 },
-  { id: 3, name: 'Lisa T.', role: 'Coach', lastMsg: 'Assignment submitted ✓', time: '3h ago', unread: 1 },
-];
+import { contacts } from '../../../../lib/data';
 
 export default function StudentMessagesPage() {
   const [selected, setSelected] = useState(null);

@@ -110,3 +110,45 @@ export const dummyCoaches = [
     ]
   }
 ];
+
+export const categories = ['All', 'Frontend', 'Backend', 'UI/UX Design', 'Mobile', 'Data Science'];
+
+export const DAYS_OF_WEEK = [
+  { id: 0, label: 'Sun' },
+  { id: 1, label: 'Mon' },
+  { id: 2, label: 'Tue' },
+  { id: 3, label: 'Wed' },
+  { id: 4, label: 'Thu' },
+  { id: 5, label: 'Fri' },
+  { id: 6, label: 'Sat' },
+];
+
+export const contacts = [
+  { id: 1, name: 'Sarah Jenkins', lastMsg: 'I will review your code tonight.', time: '10:30 AM', unread: 2 },
+  { id: 2, name: 'Mark Taylor', lastMsg: 'Can we reschedule our session?', time: 'Yesterday', unread: 0 },
+  { id: 3, name: 'Lisa Chen', lastMsg: 'Here are the design files.', time: 'Monday', unread: 0 },
+];
+
+export const studentClasses = [
+  { title: 'Advanced React Patterns', coach: 'Sarah K.', time: 'Today, 2:00 PM', status: 'upcoming' },
+  { title: 'UI/UX Design Fundamentals', coach: 'Mark J.', time: 'Tomorrow, 10:00 AM', status: 'upcoming' },
+  { title: 'Node.js Deep Dive', coach: 'Lisa T.', time: 'Yesterday, 3:00 PM', status: 'completed' },
+];
+
+export const coachStudents = [
+  { name: 'Alex M.', course: 'Advanced React Patterns', progress: 72, status: 'Active' },
+  { name: 'Jamie L.', course: 'UI/UX Design Fundamentals', progress: 45, status: 'Active' },
+  { name: 'Casey R.', course: 'Advanced React Patterns', progress: 100, status: 'Completed' },
+];
+
+export const adminUsers = [
+  { name: 'Alex M.', email: 'alex@example.com', role: 'Student', joined: 'Jul 28, 2026', status: 'Active' },
+  { name: 'Sarah K.', email: 'sarah@example.com', role: 'Coach', joined: 'Jun 15, 2026', status: 'Active' },
+  { name: 'Jamie L.', email: 'jamie@example.com', role: 'Student', joined: 'Aug 1, 2026', status: 'Pending' },
+  { name: 'Mark J.', email: 'mark@example.com', role: 'Coach', joined: 'May 10, 2026', status: 'Active' },
+];
+
+export const coachClassrooms = [
+  { name: 'Advanced React Patterns', students: 8, schedule: 'Mon, Wed · 2:00 PM', status: 'Active' },
+  { name: 'UI/UX Design Fundamentals', students: 4, schedule: 'Tue, Thu · 10:00 AM', status: 'Active' },
+];

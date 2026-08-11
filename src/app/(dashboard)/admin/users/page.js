@@ -2,12 +2,7 @@
 
 import { FiSearch, FiMoreVertical } from 'react-icons/fi';
 
-const users = [
-  { name: 'Alex M.', email: 'alex@example.com', role: 'Student', joined: 'Jul 28, 2026', status: 'Active' },
-  { name: 'Sarah K.', email: 'sarah@example.com', role: 'Coach', joined: 'Jun 15, 2026', status: 'Active' },
-  { name: 'Jamie L.', email: 'jamie@example.com', role: 'Student', joined: 'Aug 1, 2026', status: 'Pending' },
-  { name: 'Mark J.', email: 'mark@example.com', role: 'Coach', joined: 'May 10, 2026', status: 'Active' },
-];
+import { adminUsers as users } from '../../../../lib/data';
 
 export default function AdminUsersPage() {
   return (

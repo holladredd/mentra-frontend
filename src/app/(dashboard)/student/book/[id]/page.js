@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FiArrowLeft, FiCalendar, FiClock, FiCheckCircle, FiCreditCard, FiLock, FiRepeat } from 'react-icons/fi';
 
-import { dummyCoaches } from '../../../../lib/data';
+import { dummyCoaches } from '../../../../../lib/data';
 
 const DAYS_OF_WEEK = [
   { id: 0, label: 'Sun' },

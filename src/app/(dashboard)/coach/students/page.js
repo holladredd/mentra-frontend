@@ -2,11 +2,7 @@
 
 import { FiMail, FiMoreVertical } from 'react-icons/fi';
 
-const students = [
-  { name: 'Alex M.', course: 'Advanced React Patterns', progress: 72, status: 'Active' },
-  { name: 'Jamie L.', course: 'UI/UX Design Fundamentals', progress: 45, status: 'Active' },
-  { name: 'Casey R.', course: 'Advanced React Patterns', progress: 100, status: 'Completed' },
-];
+import { coachStudents as students } from '../../../../lib/data';
 
 export default function CoachStudentsPage() {
   return (

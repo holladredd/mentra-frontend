@@ -2,10 +2,7 @@
 
 import { FiVideo, FiUsers, FiPlusCircle } from 'react-icons/fi';
 
-const classrooms = [
-  { name: 'Advanced React Patterns', students: 8, schedule: 'Mon, Wed · 2:00 PM', status: 'Active' },
-  { name: 'UI/UX Design Fundamentals', students: 4, schedule: 'Tue, Thu · 10:00 AM', status: 'Active' },
-];
+import { coachClassrooms as classrooms } from '../../../../lib/data';
 
 export default function CoachClassroomsPage() {
   return (

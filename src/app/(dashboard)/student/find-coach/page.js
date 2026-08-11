@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { FiSearch, FiFilter, FiStar, FiAward, FiClock } from 'react-icons/fi';
 
-import { dummyCoaches } from '../../../lib/data';
+import { dummyCoaches } from '../../../../lib/data';
 
 const categories = ['All', 'Frontend', 'Backend', 'UI/UX Design', 'Mobile', 'Data Science'];
 
