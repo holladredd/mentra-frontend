@@ -1,0 +1,33 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-dark" x1="4" y1="42" x2="38" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <!-- Left M stroke -->
+  <polyline
+    points="4,40 12,18 20,30 28,14"
+    stroke="url(#grad-dark)"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Vertical right stroke -->
+  <line
+    x1="28" y1="14" x2="28" y2="6"
+    stroke="url(#grad-dark)"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <!-- Arrowhead -->
+  <polyline
+    points="22,10 28,4 34,10"
+    stroke="url(#grad-dark)"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+</svg>

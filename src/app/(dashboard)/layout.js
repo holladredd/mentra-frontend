@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { FiHome, FiBook, FiUsers, FiSettings, FiLogOut, FiMenu, FiX, FiMoon, FiSun, FiVideo, FiMessageSquare } from 'react-icons/fi';
 import { useState, useEffect } from 'react';
@@ -67,9 +68,10 @@ export default function DashboardLayout({ children }) {
     <div className="min-h-screen bg-gray-50 dark:bg-[#0B0F19] flex flex-col md:flex-row transition-colors duration-300">
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between glass border-b-0 sticky top-0 z-50 p-4">
-        <Link href="/" className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-          Mentra
-        </Link>
+        <Link href="/" className="flex items-center gap-2">
+              <Image src={isDarkMode ? '/icon-dark.svg' : '/icon-light.svg'} alt="Mentra" width={32} height={32} className="h-8 w-8" />
+              <span className="font-bold text-lg text-gray-900 dark:text-white">mentra</span>
+            </Link>
         <div className="flex items-center space-x-3">
           <button onClick={toggleTheme} className="p-2 text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-colors">
             {isDarkMode ? <FiSun size={20} /> : <FiMoon size={20} />}
@@ -87,8 +89,9 @@ export default function DashboardLayout({ children }) {
         md:h-screen sticky top-0 flex-shrink-0 z-40 transition-all shadow-sm
       `}>
         <div className="p-6 hidden md:flex items-center justify-between border-b border-gray-100 dark:border-[#2B3544]">
-          <Link href="/" className="text-2xl font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-indigo-400 dark:to-purple-500 bg-clip-text text-transparent">
-            Mentra
+          <Link href="/" className="flex items-center gap-2">
+            <Image src={isDarkMode ? '/icon-dark.svg' : '/icon-light.svg'} alt="Mentra" width={32} height={32} className="h-8 w-8" />
+            <span className="font-bold text-lg text-gray-900 dark:text-white">mentra</span>
           </Link>
           <button onClick={toggleTheme} className="p-2 rounded-lg bg-gray-100 dark:bg-[#0B0F19] text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-all">
             {isDarkMode ? <FiSun size={18} /> : <FiMoon size={18} />}

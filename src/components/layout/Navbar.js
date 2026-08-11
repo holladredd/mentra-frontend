@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { useTheme } from '../../hooks/useTheme';
@@ -29,8 +30,16 @@ export function Navbar() {
           
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Mentra
+            <Link href="/" className="flex items-center gap-2">
+              <Image
+                src={isDarkMode ? '/icon-dark.svg' : '/icon-light.svg'}
+                alt="Mentra"
+                width={36}
+                height={36}
+                className="h-9 w-9"
+                priority
+              />
+              <span className={`text-xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>mentra</span>
             </Link>
           </div>
 
