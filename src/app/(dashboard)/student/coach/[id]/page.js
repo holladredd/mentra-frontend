@@ -4,41 +4,12 @@ import { useState, use } from 'react';
 import Link from 'next/link';
 import { FiArrowLeft, FiStar, FiClock, FiMapPin, FiMessageSquare, FiCalendar, FiCheckCircle, FiAward, FiPlayCircle } from 'react-icons/fi';
 
-// In a real app, you would fetch this by ID. For now we use dummy data.
-const coachData = {
-  id: 1,
-  name: 'Sarah Jenkins',
-  title: 'Senior Frontend Developer & Architect',
-  rating: 4.9,
-  reviews: 124,
-  rate: 15000,
-  billingType: 'hourly', // or 'flat_rate'
-  location: 'San Francisco, CA (Remote)',
-  tags: ['React', 'Next.js', 'Tailwind', 'TypeScript'],
-  image: 'S',
-  color: 'from-blue-500 to-indigo-600',
-  availability: 'Available Today',
-  about: `I'm a Senior Frontend Engineer with over 8 years of experience building scalable applications at top tech companies. I specialize in modern JavaScript frameworks, specifically React and Next.js. 
-
-My coaching style is hands-on and project-based. Instead of just reading docs, we will build real-world applications together. Whether you are prepping for your first junior role or aiming to level up to senior, I can help you bridge the gap.`,
-  experience: '8+ Years',
-  studentsTaught: 340,
-  languages: ['English', 'Spanish'],
-  curriculum: [
-    { title: 'React Performance Optimization', duration: '1.5 hrs', level: 'Advanced' },
-    { title: 'Next.js 14 App Router Deep Dive', duration: '2 hrs', level: 'Intermediate' },
-    { title: 'Mock Technical Interview', duration: '1 hr', level: 'All Levels' }
-  ],
-  reviewsList: [
-    { id: 1, author: 'Alex Rivera', rating: 5, date: '2 weeks ago', text: 'Sarah helped me land my first dev job! Her mock interviews are incredibly realistic and the feedback is spot on.' },
-    { id: 2, author: 'Jessica M.', rating: 5, date: '1 month ago', text: 'Cleared up so much confusion I had around Next.js server components. Highly recommend.' }
-  ]
-};
+import { dummyCoaches } from '../../../../lib/data';
 
 export default function CoachProfilePage({ params }) {
   const unwrappedParams = use(params);
-  const coachId = unwrappedParams.id;
-  const coach = coachData; // For demo, using static data
+  const coachId = parseInt(unwrappedParams.id, 10);
+  const coach = dummyCoaches.find(c => c.id === coachId) || dummyCoaches[0];
 
   return (
     <div className="space-y-6 pb-20 max-w-5xl mx-auto">

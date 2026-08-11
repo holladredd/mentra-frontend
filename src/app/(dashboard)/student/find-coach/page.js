@@ -4,64 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { FiSearch, FiFilter, FiStar, FiAward, FiClock } from 'react-icons/fi';
 
-const dummyCoaches = [
-  {
-    id: 1,
-    name: 'Sarah Jenkins',
-    title: 'Senior Frontend Developer',
-    rating: 4.9,
-    reviews: 124,
-    rate: 15000,
-    billingType: 'hourly',
-    tags: ['React', 'Next.js', 'Tailwind'],
-    image: 'S',
-    color: 'from-blue-500 to-indigo-600',
-    availability: 'Available Today',
-    about: 'I help students master modern web development with a focus on component architecture and performance.'
-  },
-  {
-    id: 2,
-    name: 'Mark Taylor',
-    title: 'Full Stack Engineer',
-    rating: 4.8,
-    reviews: 89,
-    rate: 150000,
-    billingType: 'flat_rate',
-    tags: ['Node.js', 'Express', 'MongoDB', 'Python'],
-    image: 'M',
-    color: 'from-green-500 to-emerald-600',
-    availability: 'Available Tomorrow',
-    about: 'Backend specialist teaching scalable API design and database architecture for production applications.'
-  },
-  {
-    id: 3,
-    name: 'Lisa Chen',
-    title: 'UI/UX Designer & Developer',
-    rating: 5.0,
-    reviews: 215,
-    rate: 25000,
-    billingType: 'hourly',
-    tags: ['Figma', 'CSS', 'Framer Motion'],
-    image: 'L',
-    color: 'from-purple-500 to-pink-600',
-    availability: 'Available Next Week',
-    about: 'Bridging the gap between design and code. Learn how to build pixel-perfect, accessible, and animated UIs.'
-  },
-  {
-    id: 4,
-    name: 'David Rodriguez',
-    title: 'Mobile App Developer',
-    rating: 4.7,
-    reviews: 62,
-    rate: 100000,
-    billingType: 'flat_rate',
-    tags: ['React Native', 'Swift', 'Kotlin'],
-    image: 'D',
-    color: 'from-orange-500 to-red-600',
-    availability: 'Available Today',
-    about: 'Expert in cross-platform mobile development. Build apps that run smoothly on both iOS and Android.'
-  },
-];
+import { dummyCoaches } from '../../../lib/data';
 
 const categories = ['All', 'Frontend', 'Backend', 'UI/UX Design', 'Mobile', 'Data Science'];
 

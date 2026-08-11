@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FiArrowLeft, FiCalendar, FiClock, FiCheckCircle, FiCreditCard, FiLock, FiRepeat } from 'react-icons/fi';
 
+import { dummyCoaches } from '../../../../lib/data';
+
 const DAYS_OF_WEEK = [
   { id: 0, label: 'Sun' },
   { id: 1, label: 'Mon' },
@@ -17,11 +19,14 @@ const DAYS_OF_WEEK = [
 
 export default function BookSessionPage({ params }) {
   const unwrappedParams = use(params);
-  const coachId = unwrappedParams.id;
+  const coachId = parseInt(unwrappedParams.id, 10);
   const router = useRouter();
 
+  // Find coach from data
+  const coach = dummyCoaches.find(c => c.id === coachId) || dummyCoaches[0];
+
   const [step, setStep] = useState(1);
-  const [bookingType, setBookingType] = useState('recurring'); // 'one-time' or 'recurring'
+  const [bookingType, setBookingType] = useState(coach.billingType === 'flat_rate' ? 'recurring' : 'one-time'); // Default correctly
   
   // One-time state
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
@@ -33,20 +38,6 @@ export default function BookSessionPage({ params }) {
   
   // Shared state
   const [selectedTime, setSelectedTime] = useState('');
-  
-  // Simulated coach data
-  const coach = {
-    name: 'David Rodriguez',
-    title: 'Mobile App Developer',
-    rate: 100000,
-    billingType: 'flat_rate', 
-    packageDetails: {
-      durationMonths: 3,
-      daysPerWeek: 2
-    },
-    image: 'D',
-    color: 'from-orange-500 to-red-600'
-  };
 
   const handleConfirm = (e) => {
     e.preventDefault();
