@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { FiHome, FiBook, FiUsers, FiSettings, FiLogOut, FiMenu, FiX, FiMoon, FiSun, FiVideo, FiMessageSquare, FiSearch } from 'react-icons/fi';
+import { FiHome, FiBook, FiUsers, FiSettings, FiLogOut, FiMenu, FiX, FiMoon, FiSun, FiVideo, FiMessageSquare, FiSearch, FiBriefcase } from 'react-icons/fi';
 import { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks/useTheme';
 import { useAuth } from '../../hooks/useAuth';
@@ -17,18 +17,13 @@ export default function DashboardLayout({ children }) {
   
   // Enforce role-based access control
   useEffect(() => {
-    if (user === null) {
-      // For demo, if no user is set, we just stay (or could redirect to login)
-      return;
-    }
-    
-    // Redirect logic if they try to access a dashboard they don't own
+    if (!user) return;
     if (pathname.startsWith('/student') && user.role !== 'student') {
-      router.push(`/${user.role}`);
+      router.replace(`/${user.role}`);
     } else if (pathname.startsWith('/coach') && user.role !== 'coach') {
-      router.push(`/${user.role}`);
+      router.replace(`/${user.role}`);
     } else if (pathname.startsWith('/admin') && user.role !== 'admin') {
-      router.push(`/${user.role}`);
+      router.replace(`/${user.role}`);
     }
   }, [user, pathname, router]);
 
@@ -49,6 +44,7 @@ export default function DashboardLayout({ children }) {
       { name: 'My Students', href: '/coach/students', icon: FiUsers },
       { name: 'Classrooms', href: '/coach/classrooms', icon: FiVideo },
       { name: 'Messages', href: '/coach/messages', icon: FiMessageSquare },
+      { name: 'My Listing', href: '/coach/listing', icon: FiBriefcase },
       { name: 'Settings', href: '/coach/settings', icon: FiSettings },
     ];
   } else if (user?.role === 'admin') {

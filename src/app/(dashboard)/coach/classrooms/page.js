@@ -30,7 +30,7 @@ export default function CoachClassroomsPage() {
     Swal.fire({
       title: 'Starting Session...',
       html: `Opening <strong>${classroom.name}</strong> with <strong>${session.student}</strong>...`,
-      timer: 2000,
+      timer: 700,
       timerProgressBar: true,
       didOpen: () => Swal.showLoading(),
     }).then(result => {

@@ -16,7 +16,7 @@ export default function StudentClassesPage() {
     Swal.fire({
       title: 'Joining Video Call...',
       html: `Connecting to <strong>${classItem.title}</strong> with <strong>${classItem.coach}</strong>...`,
-      timer: 2000,
+      timer: 700,
       timerProgressBar: true,
       didOpen: () => {
         Swal.showLoading();
